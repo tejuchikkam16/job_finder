@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job</title>
+</head>
+<body>
+<div class="container">
+    <h1>Edit Job</h1>
+    <form method="POST">
+        <input type="text" name="title" value="{{ job.title }}" required><br>
+        <input type="text" name="company" value="{{ job.company }}" required><br>
+        <input type="text" name="location" value="{{ job.location }}" required><br>
+        <textarea name="description" required>{{ job.description }}</textarea><br>
+        <button type="submit">Update</button>
+    </form>
+    <a href="/">Back to Home</a>
+</div>
+</body>
+</html>

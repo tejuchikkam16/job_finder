@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Finder 💼</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .search-bar input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        .search-bar button {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-left: none;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+        }
+        .job-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .job-card h2 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .job-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+        .job-card .company-location {
+            font-weight: bold;
+            color: #444;
+        }
+        .job-card a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        .no-jobs {
+            text-align: center;
+            color: #888;
+            font-size: 18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Job Finder 💼</h1>
+        
+        <form class="search-bar" method="get" action="/">
+            <input type="text" name="q" placeholder="Search jobs..." value="{{ q if q else '' }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if jobs %}
+            {% for job in jobs %}
+                <div class="job-card">
+                    <h2>{{ job.title }}</h2>
+                    <p class="company-location">{{ job.company }} – {{ job.location }}</p>
+                    <p>{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+                    {% if job.url %}
+                        <p><a href="{{ job.url }}" target="_blank">View Job</a></p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-jobs">
+                No jobs found.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
